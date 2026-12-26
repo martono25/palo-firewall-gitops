@@ -1,13 +1,18 @@
 {
   "apply": {
     "plan_sha256": null,
-    "run_url": "https://github.com/martono25/palo-firewall-gitops/actions/runs/43791586867"
+    "run_url": "https://github.com/martono25/palo-firewall-gitops/actions/runs/51968917945"
   },
   "approval": {
-    "approvers": [],
+    "approvers": [
+      {
+        "login": "martono25",
+        "via": "deployment_gate"
+      }
+    ],
     "gate": null,
-    "merge_commit": "7c29d7121a52f3b5f35de6306ea3a9a7a6074bce",
-    "pr": "https://github.com/martono25/palo-firewall-gitops/pull/333"
+    "merge_commit": "39bf9b635f9981c976ade18d70ed50d480c377a4",
+    "pr": null
   },
   "compiled": {
     "compiler_version": "3.0.0",
@@ -21,35 +26,31 @@
       "mtu": 1500,
       "name": "ethernet1/1"
     },
+    "object_is": "the LAST APPLIED state, from the baseline tree",
     "object_sha256": "78796ee2cf41f8a86183b8c0eacf065d25c540543edc9db209f6897b8cde3be8",
     "scope": {
       "kind": "device",
       "value": "007955000959850"
     },
     "tfvars_file": "interfaces.auto.tfvars.json",
-    "tfvars_sha256": "eee05b486aaac8fc304d63e60157e553ad00b80cb114d5291411c4274cdb28f0"
+    "tfvars_sha256": null
   },
   "controls": [
     "AC-4",
     "CM-3",
     "AU-2",
     "AU-12",
-    "SC-7"
+    "SC-7",
+    "CM-5"
   ],
-  "controls_not_evidenced": [
-    {
-      "control": "CM-5",
-      "why": "no approver was recorded for this change. CM-5 is about WHO approved, and this run passed none \u2014 either the workflow did not collect them, or nothing required an approval."
-    }
-  ],
-  "generated_at": "2026-11-16T02:23:14Z",
+  "controls_not_evidenced": [],
+  "generated_at": "2026-12-26T15:37:25Z",
   "kind": "InterfaceRequest",
-  "push": {
-    "admin_count": 1,
-    "all_admins": false,
-    "folder": "007955000959850",
-    "job_id": "282",
-    "status": "success"
+  "push": null,
+  "removal": {
+    "authorises": "the removal \u2014 `request.ticket` authorised the object itself",
+    "commit": "39bf9b635f9981c976ade18d70ed50d480c377a4",
+    "ticket": "JIRA-5100"
   },
   "req_id": "REQ-2026-1120",
   "request": {
@@ -61,11 +62,17 @@
     "ticket": "JIRA-9810"
   },
   "risk": {
-    "checks_fired": [],
-    "classifier_version": "1.0",
-    "thresholds_version": "2026-07-26",
-    "tier": "LOW"
+    "checks_fired": [
+      {
+        "check": "interface_config_removed",
+        "reason": "removes interface configuration (REQ-2026-1120). A device-scope override reverts to the inherited object, which carries no addressing \u2014 the firewall loses the IP on that interface.",
+        "tier": "HIGH"
+      }
+    ],
+    "classifier_version": "1.0.0",
+    "thresholds_version": null,
+    "tier": "HIGH"
   },
   "schema": "fw-evidence/v2",
-  "status": "applied"
+  "status": "removed"
 }
