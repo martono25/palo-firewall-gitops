@@ -52,6 +52,16 @@ import {
 }
 
 import {
+  to = module.security_folder.scm_security_rule.this["REQ-2026-1117"]
+  id = "prod-edge:::f1893258-64d6-4618-949c-84489d7dbd64"
+}
+
+import {
+  to = module.security_folder.scm_security_rule.this["REQ-2026-1119"]
+  id = "prod-edge:::3ae42596-fb9a-421c-810c-2afdf3fd7a4e"
+}
+
+import {
   to = module.security_folder.scm_zone.this["dmz"]
   id = "prod-edge:::405d6695-f702-454b-972b-e3ef9c29c827"
 }
