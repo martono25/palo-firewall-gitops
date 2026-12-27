@@ -1,0 +1,71 @@
+{
+  "apply": {
+    "plan_sha256": null,
+    "run_url": "https://github.com/martono25/palo-firewall-gitops/actions/runs/52048315784"
+  },
+  "approval": {
+    "approvers": [],
+    "gate": null,
+    "merge_commit": "a679baba30dde9bca7ce2ed1d058535ab0e2690b",
+    "pr": "https://github.com/martono25/palo-firewall-gitops/pull/346"
+  },
+  "compiled": {
+    "compiler_version": "3.0.0",
+    "object": {
+      "comment": "Screened \u2014 managed by fwgitops",
+      "dhcp": false,
+      "ip": [
+        "10.100.1.205/24"
+      ],
+      "management_profile": null,
+      "mtu": 1500,
+      "name": "ethernet1/3"
+    },
+    "object_sha256": "c7dfb92789982bda8d4aaee0afd61e54d6826024f1b0413118c44eb8ffb59b08",
+    "scope": {
+      "kind": "device",
+      "value": "007955000983420"
+    },
+    "tfvars_file": "interfaces.auto.tfvars.json",
+    "tfvars_sha256": "6ad92110745ab7b7a4cd6e72baa4568df002658877e054e25a7d47789b62fc9c"
+  },
+  "controls": [
+    "AC-4",
+    "CM-3",
+    "AU-2",
+    "AU-12",
+    "SC-7"
+  ],
+  "controls_not_evidenced": [
+    {
+      "control": "CM-5",
+      "why": "no approver was recorded for this change. CM-5 is about WHO approved, and this run passed none \u2014 either the workflow did not collect them, or nothing required an approval."
+    }
+  ],
+  "generated_at": "2026-12-27T03:08:22Z",
+  "kind": "InterfaceRequest",
+  "push": {
+    "admin_count": 1,
+    "all_admins": false,
+    "folder": "007955000983420",
+    "job_id": "296",
+    "status": "success"
+  },
+  "req_id": "REQ-2026-1229",
+  "request": {
+    "intent_file": "intent/prod/edge-fw-3420/REQ-2026-1229.yaml",
+    "intent_sha256": "ae1116e01e80bbe2cb8f196e9a4ff7624179d5dbf45bf7b8210787d75b0c53f8",
+    "justification": "Day-1 build for replacement edge firewall fw-prod-edge-3420 in AWS account 942035140095: address the screened interface so the dmz zone can carry traffic.",
+    "requested": "2026-12-27",
+    "requester": "martono@corp.com",
+    "ticket": "JIRA-5101"
+  },
+  "risk": {
+    "checks_fired": [],
+    "classifier_version": "1.0",
+    "thresholds_version": "2026-07-26",
+    "tier": "LOW"
+  },
+  "schema": "fw-evidence/v2",
+  "status": "applied"
+}
