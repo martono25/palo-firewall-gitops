@@ -146,10 +146,12 @@ That is correct. A dead firewall is retired (Step 4), not imported.
 **If it stops**, read the line above the error, fix that, and run it again. Every
 step detects what is already done.
 
-> The script's fresh-account path — actually *creating* the bucket and role, and
-> importing an OIDC provider the account already has — has not run yet. It was
-> rehearsed and run as a no-op in account 475369997213 on 2026-09-15. If step 3
-> or 4 fails on a fresh account, the Terraform error names the resource.
+> The script's fresh-account path has now run for real: 942035140095 on
+> 2026-12-27, creating the state bucket (5 to add) and the CI role, and taking
+> the import-existing-OIDC-provider branch — the account already had the
+> provider, so Terraform imported it and corrected its thumbprint rather than
+> failing on a duplicate. Both applies were clean. If step 3 or 4 fails on a
+> fresh account, the Terraform error names the resource.
 
 ---
 
@@ -436,12 +438,27 @@ If it repeats, it is not transient: stop and investigate.
 
 ## Dates to keep
 
-| What | Expires | Consequence |
-|---|---|---|
-| AWS account 475369997213 | ~2026-10-19 | this whole procedure |
-| BYOL licence and subscriptions | 2026-11-03 | renew in CSP first — confirm with Palo Alto what an expired PA-VM term licence does before relying on it |
-| SCM registration PIN | 2027-03-15 | a new VM cannot register — generate a new PIN in CSP |
-| `AUTOMATION_PR_TOKEN` | ~2026-11-08 | evidence PRs stop merging — [runbook](operator-runbook.md#automation_pr_token-expired) |
+**Last reconciled 2026-12-27**, after the move to 942035140095. Two of the four
+rows below had been wrong for weeks — the account named was two accounts out of
+date, and the token row claimed an expiry that had passed while the token still
+worked. A date here that nobody checks is worse than no table, so each row now
+says where its date comes from.
+
+| What | Expires | Source | Consequence |
+|---|---|---|---|
+| AWS account 942035140095 | **UNCONFIRMED — fill this in** | the subscription; nothing on the machine knows it | this whole procedure |
+| BYOL licence (`PA-VM`) | 2027-09-15 | `request license info` on 007955000983420, read 2026-12-27 | renew in CSP first — confirm with Palo Alto what an expired PA-VM term licence does before relying on it |
+| Subscriptions (Threat, WildFire, URL, DNS) | 2027-09-15 | same; Logging Service runs to 2027-12-15 | inspection features lapse |
+| SCM registration PIN | 2027-03-15 | CSP; survives an account change | a new VM cannot register — generate a new PIN in CSP |
+| `AUTOMATION_PR_TOKEN` | unknown — **verified working 2026-12-26** | the probe every PR-opening workflow runs | evidence PRs stop merging — [runbook](operator-runbook.md#automation_pr_token-expired) |
+
+> **The account row is the one that matters and the one nobody can look up.**
+> These subscriptions run about five weeks, and the last two both ended with
+> every nightly job red and nobody noticing — 17 days the first time, 8 the
+> second. Put the end date here the day you get the account, and set a reminder
+> before it, because the failure is silent: both scheduled workflows die at
+> `Configure AWS credentials (OIDC)` with `Not authorized to perform
+> sts:AssumeRoleWithWebIdentity`, and red is the only signal.
 
 ## Related
 
