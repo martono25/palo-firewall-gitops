@@ -446,7 +446,7 @@ says where its date comes from.
 
 | What | Expires | Source | Consequence |
 |---|---|---|---|
-| AWS account 942035140095 | **UNCONFIRMED — fill this in** | the subscription; nothing on the machine knows it | this whole procedure |
+| AWS account 942035140095 | **2027-01-23** | subscription started 2026-12-19, runs five weeks | this whole procedure |
 | BYOL licence (`PA-VM`) | 2027-09-15 | `request license info` on 007955000983420, read 2026-12-27 | renew in CSP first — confirm with Palo Alto what an expired PA-VM term licence does before relying on it |
 | Subscriptions (Threat, WildFire, URL, DNS) | 2027-09-15 | same; Logging Service runs to 2027-12-15 | inspection features lapse |
 | SCM registration PIN | 2027-03-15 | CSP; survives an account change | a new VM cannot register — generate a new PIN in CSP |
@@ -459,6 +459,12 @@ says where its date comes from.
 > before it, because the failure is silent: both scheduled workflows die at
 > `Configure AWS credentials (OIDC)` with `Not authorized to perform
 > sts:AssumeRoleWithWebIdentity`, and red is the only signal.
+>
+> **So: start Step 1's rehearsal by 2027-01-16**, a week out. Rehearsing is the
+> only step that needs the OLD account alive, and it is the one you lose by
+> waiting. On 2026-12-26 it was already gone, so the move ran with no dry run
+> and the script's fresh-account path executed for real, untested, for the
+> first time.
 
 ## Related
 
