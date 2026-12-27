@@ -5,6 +5,38 @@ All notable changes to `fwgitops` are documented here. This project follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **`init-cfg.txt` shipped its own documentation to the firewall, and bootstrap
+  failed.** The template that built 007955000919340, 007955000935486 and
+  007955000959850 was seven bare `key=value` lines. #335 added
+  `plugin-op-commands=advance-routing:enable` and, with it, ~45 lines of `#`
+  comment explaining why — and `templatefile()` renders comments like anything
+  else, so all of it went into the bootstrap bucket. The next firewall built, on
+  2026-12-26, read a 2,729-byte init-cfg and answered `Bootstrap process failed`
+  0.1s after `Preparing system of management ready state`: unlicensed, never
+  registered, 33 resources of nothing. Palo Alto documents init-cfg.txt as
+  strict `key=value` and warns that stray characters "could cause failures
+  during parsing on the mgmtsrvr side"; it documents no comment syntax at all.
+  `bootstrap.tf` now strips comments and blank lines at render time, so the
+  prose stays in the `.tftpl` where it is worth having and only the directives
+  reach the device — 297 bytes, eight lines. The rebuild bootstrapped, licensed
+  and registered first time.
+
+  **The lesson is not "no comments".** It is that #335 changed two things at
+  once — a directive and the commentary around it — and shipped both to a parser
+  nobody had tested them against, in a file whose only test is a 12-minute boot.
+
+- **#335's directive is proven, and the spelling question is settled.** That
+  commit said outright: "NOT YET PROVEN: that the init-cfg line works. It cannot
+  be, without a fresh boot", because Palo Alto's own page documents
+  `plugin-op-commands=advance-routing:enable` in its parameter table and
+  `plugin-op-commands-advance-routing=enable` in its Strata Cloud Manager
+  sample, and one of them is wrong. 007955000983420 booted on 2026-12-27 with
+  the parameter-table form and `preflight.sh --device` reported **advanced
+  routing engine is ON** before any hand repair. The table's form is correct;
+  the SCM sample's is not. 959850's manual fix is no longer needed by anything.
+
 ### Added
 
 - **`docs/demo-script.md`** — the 20-minute demo, in the repository instead of

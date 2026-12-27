@@ -114,7 +114,11 @@ folders:
     # `fwgitops adopt-device <serial> --folder prod-edge --ticket <T>`.
     # NO FIREWALL since 2026-12-26: 9850 went with AWS account 369676914610 and
     # was deregistered from CSP. Retired under JIRA-5100.
-    devices: {}
+    devices:
+      # Adopted from SCM by `fwgitops adopt-device`.
+      "007955000983420":
+        display_name: fw-prod-edge-3420
+        targetable: true
   GitOps:
     # Sandbox: zero devices, nothing inherits from it. Where the provider
     # fidelity probes run (spike/*-probe).

@@ -1,0 +1,31 @@
+# Day-1 interface addressing for fw-prod-edge-3420 (ADR-0001 kind #3, ADR-0005).
+#
+# Replaces REQ-2026-1122, which addressed the retired 007955000959850 — that VM
+# died with AWS account 369676914610 when it expired on 2026-12-18, and the
+# device was deregistered from CSP on 2026-12-26 (retired under JIRA-5100). A new
+# request, not an edit: the old one authorised addressing a different firewall,
+# and its evidence stays true of that one.
+#
+# ADDRESS MUST MATCH THE ENI. On AWS the firewall only receives traffic on an
+# interface configured with the private IP AWS assigned to its ENI — anything
+# else is configured but silent. ethernet1/3 is ENI device index 3 (dmz subnet
+# 10.100.1.0/24), which AWS assigned 10.100.1.205 on this instance
+# (i-08f2c4c9bf284b259, read with describe-network-interfaces 2026-12-27).
+apiVersion: fw-intent/v1
+kind: InterfaceRequest
+
+metadata:
+  id: REQ-2026-1229
+  requester: martono@corp.com
+  ticket: JIRA-5101
+  justification: >-
+    Day-1 build for replacement edge firewall fw-prod-edge-3420 in AWS account 942035140095: address the screened interface so the dmz zone can carry traffic.
+  requested: "2026-12-27"
+
+spec:
+  device: "007955000983420"     # fw-prod-edge-3420, PA-VM, connected
+  interface: dmz           # role — resolved via catalog/interfaces.yaml
+  ip:
+    - 10.100.1.205/24
+  mtu: 1500
+  comment: "Screened — managed by fwgitops"
