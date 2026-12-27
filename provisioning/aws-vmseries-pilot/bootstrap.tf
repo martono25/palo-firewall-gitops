@@ -30,15 +30,34 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "bootstrap" {
 
 # config/init-cfg.txt — SCM onboarding. Registration PIN comes from CSP
 # (Products -> Device Certificates -> Generate Registration PIN), not SCM.
+#
+# COMMENTS ARE STRIPPED, NOT SHIPPED. init-cfg.txt is a strict `key=value` file
+# — Palo Alto documents no comment syntax for it and warns that stray characters
+# "could cause failures during parsing on the mgmtsrvr side". The template that
+# built 919340, 935486 and 959850 carried NO comments. #335 added ~45 lines of
+# them (with `plugin-op-commands`), `templatefile` shipped them verbatim, and the
+# next firewall built — 2026-12-26, this one — failed with `Bootstrap process
+# failed` 0.1s after `Preparing system of management ready state`, unlicensed and
+# never registered.
+#
+# So the prose stays in the .tftpl, where it is worth having, and only the
+# directives reach the device.
+locals {
+  init_cfg_lines = [
+    for line in split("\n", templatefile("${path.module}/init-cfg.txt.tftpl", {
+      hostname   = var.project
+      pin_id     = var.scm_registration_pin_id
+      pin_value  = var.scm_registration_pin_value
+      scm_folder = var.scm_folder
+      })) : trimspace(line)
+    if trimspace(line) != "" && !startswith(trimspace(line), "#")
+  ]
+}
+
 resource "aws_s3_object" "init_cfg" {
-  bucket = aws_s3_bucket.bootstrap.id
-  key    = "config/init-cfg.txt"
-  content = templatefile("${path.module}/init-cfg.txt.tftpl", {
-    hostname   = var.project
-    pin_id     = var.scm_registration_pin_id
-    pin_value  = var.scm_registration_pin_value
-    scm_folder = var.scm_folder
-  })
+  bucket  = aws_s3_bucket.bootstrap.id
+  key     = "config/init-cfg.txt"
+  content = "${join("\n", local.init_cfg_lines)}\n"
 }
 
 # license/authcodes — BYOL activation on first boot.
